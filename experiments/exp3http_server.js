@@ -1,15 +1,85 @@
+// const http = require('http');
+// const PORT = 3005;
+// const server = http.createServer((req, res) => {
+//     console.log(`Request received: ${req.method} ${req.url}`);
+
+//     res.statusCode = 200;
+//     res.setHeader('Content-Type', 'text/plain');
+//     res.setHeader('X-Custom-Header', 'MyCustomHeaderValue');
+    
+//     res.end('Hello, World! This is a simple HTTP server in Node.js.');
+// });
+
+// server.listen(PORT, () => {
+//     console.log(`Server is running on http://localhost:${PORT}`);
+// });
+
 const http = require('http');
-const PORT = 3005;
+
+const PORT = 3000;
+
+let data = 'Hello, World! This is a simple HTTP server in Node.js';
+
 const server = http.createServer((req, res) => {
+
     console.log(`Request received: ${req.method} ${req.url}`);
 
-    res.statusCode = 200;
     res.setHeader('Content-Type', 'text/plain');
-    res.setHeader('X-Custom-Header', 'MyCustomHeaderValue');
-    
-    res.end('Hello, World! This is a simple HTTP server in Node.js.');
+
+    // GET route
+    if ( req.method === 'GET' && req.url === '/data') {
+        res.statusCode = 200;
+        res.end(data);
+    }
+
+    // POST route
+    else if (req.method === 'POST' && req.url === '/data') {
+
+        let body = '';
+
+        req.on('data', chunk => {
+            body += chunk;
+        });
+
+        req.on('end', () => {
+            data = body;
+            res.statusCode = 201;
+            res.end('Data created: ' + data);
+        });
+    }
+
+    // PUT route
+    else if (req.method === 'PUT' && req.url === '/data') {
+
+        let body = '';
+
+        req.on('data', chunk => {
+            body += chunk;
+        });
+
+        req.on('end', () => {
+            data = body;
+            res.statusCode = 200;
+            res.end('Data updated: ' + data);
+        });
+    }
+
+    // DELETE route
+    else if (req.method === 'DELETE' && req.url === '/data') {
+
+        data = '';
+        res.statusCode = 200;
+        res.end('Data deleted');
+    }
+
+    // Route not found
+    else {
+        res.statusCode = 404;
+        res.end('Route not found');
+    }
+
 });
 
 server.listen(PORT, () => {
-    console.log(`Server is running on http://localhost:${PORT}`);
+    console.log(`Server running at http://localhost:${PORT}`);
 });

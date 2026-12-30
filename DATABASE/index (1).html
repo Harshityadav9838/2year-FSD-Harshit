@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Student Records Portal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<section class="login" id="loginView">
+  <div class="login-art">
+    <span class="stamp">Session 2025–26</span>
+    <div>
+      <h1>Student Records Portal</h1>
+      <p>Create an account, sign in, and add or manage student details right from this page.</p>
+    </div>
+  </div>
+  <div class="login-form-wrap">
+    <div class="card">
+      <form id="loginForm" novalidate>
+        <h2>Sign in</h2>
+        <p class="sub">Use your staff account to continue.</p>
+        <label for="user">Username</label>
+        <input class="field" id="user" autocomplete="username">
+        <label for="pass">Password</label>
+        <div class="pw">
+          <input class="field" id="pass" type="password" autocomplete="current-password">
+          <button type="button" id="togglePw" aria-label="Show password">Show</button>
+        </div>
+        <p class="msg" id="msg" role="alert"></p>
+        <button class="btn block" type="submit">Sign in</button>
+        <p class="switch">New here? <button type="button" class="link-btn" id="toSignup">Create an account</button></p>
+        <p class="hint">Demo login: <b>admin</b> / <b>admin123</b></p>
+      </form>
+
+      <form id="signupForm" novalidate hidden>
+        <h2>Create account</h2>
+        <p class="sub">Sign up to manage student records.</p>
+        <label for="suName">Full name</label>
+        <input class="field" id="suName" autocomplete="name">
+        <label for="suUser">Username</label>
+        <input class="field" id="suUser" autocomplete="username" placeholder="3+ letters, numbers or _">
+        <label for="suPass">Password</label>
+        <input class="field" id="suPass" type="password" autocomplete="new-password" placeholder="At least 6 characters">
+        <label for="suPass2">Confirm password</label>
+        <input class="field" id="suPass2" type="password" autocomplete="new-password">
+        <p class="msg" id="suMsg" role="alert"></p>
+        <button class="btn block" type="submit">Create account</button>
+        <p class="switch">Already have an account? <button type="button" class="link-btn" id="toLogin">Sign in</button></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section id="dashView" hidden>
+  <header class="top">
+    <h1>Student Records</h1>
+    <div class="who"><span id="hello"></span><button class="btn ghost" id="logout">Sign out</button></div>
+  </header>
+  <main>
+    <div class="stats" id="stats"></div>
+    <div class="tools">
+      <input class="field" id="q" type="search" placeholder="Search name, email, city or skill" aria-label="Search students">
+      <select class="field" id="branch" aria-label="Filter by branch"></select>
+      <select class="field" id="year" aria-label="Filter by year">
+        <option value="">All years</option><option>1</option><option>2</option><option>3</option><option>4</option>
+      </select>
+      <select class="field" id="sort" aria-label="Sort students">
+        <option value="id">Sort: Roll number</option>
+        <option value="name">Sort: Name</option>
+        <option value="cgpa">Sort: CGPA (high to low)</option>
+      </select>
+      <button class="btn" id="addBtn">Add student</button>
+    </div>
+    <p class="count" id="count"></p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Roll no.</th><th>Name</th><th>Branch</th><th>Year</th><th>CGPA</th><th>City</th><th>Actions</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <p class="empty" id="empty" hidden>No students match these filters. Clear the search or add a new student.</p>
+    </div>
+  </main>
+
+  <dialog id="dlg">
+    <h3 id="dName"></h3>
+    <p id="dRoll" style="color:var(--muted)"></p>
+    <dl id="dBody"></dl>
+    <button class="btn" id="dClose">Close</button>
+  </dialog>
+
+  <dialog id="formDlg" class="wide">
+    <form id="studentForm">
+      <h3 id="fTitle">Add student</h3>
+      <p class="sub" id="fRoll"></p>
+      <div class="grid">
+        <div><label for="fName">Full name</label><input class="field" id="fName" required></div>
+        <div><label for="fGender">Gender</label>
+          <select class="field" id="fGender" required><option>Male</option><option>Female</option><option>Other</option></select></div>
+        <div><label for="fAge">Age</label><input class="field" id="fAge" type="number" min="15" max="60" required></div>
+        <div><label for="fEmail">Email</label><input class="field" id="fEmail" type="email" required></div>
+        <div><label for="fPhone">Phone</label><input class="field" id="fPhone" type="tel" placeholder="10-digit number" pattern="[0-9+\- ]{10,15}" required></div>
+        <div><label for="fCourse">Course</label><input class="field" id="fCourse" value="B.Tech" required></div>
+        <div><label for="fBranch">Branch</label><input class="field" id="fBranch" list="branchList" required><datalist id="branchList"></datalist></div>
+        <div><label for="fYear">Year</label>
+          <select class="field" id="fYear" required><option>1</option><option>2</option><option>3</option><option>4</option></select></div>
+        <div><label for="fCgpa">CGPA (0–10)</label><input class="field" id="fCgpa" type="number" min="0" max="10" step="0.1" required></div>
+        <div><label for="fSkills">Skills (comma separated)</label><input class="field" id="fSkills" placeholder="C++, Python"></div>
+        <div><label for="fCity">City</label><input class="field" id="fCity" required></div>
+        <div><label for="fState">State</label><input class="field" id="fState" required></div>
+      </div>
+      <p class="msg" id="fMsg" role="alert"></p>
+      <div class="form-actions">
+        <button type="button" class="btn ghost" id="fCancel">Cancel</button>
+        <button type="submit" class="btn" id="fSave">Save student</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" hidden></div>
+</section>
+
+<script src="studentApp.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
